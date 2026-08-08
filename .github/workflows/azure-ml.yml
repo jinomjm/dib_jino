@@ -1,0 +1,31 @@
+name: AI300 Loan Model CI
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  train-model:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Install dependencies
+        run: |
+          pip install pandas scikit-learn joblib openpyxl
+
+      - name: Train model
+        run: |
+          python src/train.py
+
+      - name: Show generated files
+        run: |
+          ls -la
